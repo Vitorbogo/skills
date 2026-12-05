@@ -5,6 +5,11 @@
   },
   "plugins": [
     {
+      "name": "auditing-agent-text",
+      "source": "./skills/auditing-agent-text",
+      "description": "Use when asked to audit, prune, or slim down agent-facing text (AGENTS.md, CLAUDE.md, skills, cursor rules, architecture or spec docs), when agent instructions feel bloated or eat the context window, when prose rules could be lints, types, or tests, or when deciding which instructions or skills actually earn their place."
+    },
+    {
       "name": "check-comments",
       "source": "./skills/check-comments",
       "description": "Judge every comment by the facts it carries. Remove the ones that carry none, shorten the ones padded around a few, keep the rest at any length. Use when asked to check, clean up, remove, or shorten comments, when a comment restates the code, when a comment is bloated or too long, when reviewing the comments a branch or PR introduced, or on `/check-comments [<number>]`."

@@ -1,0 +1,9 @@
+{
+  "name": "auditing-agent-text",
+  "version": "1.0.0",
+  "description": "Use when asked to audit, prune, or slim down agent-facing text (AGENTS.md, CLAUDE.md, skills, cursor rules, architecture or spec docs), when agent instructions feel bloated or eat the context window, when prose rules could be lints, types, or tests, or when deciding which instructions or skills actually earn their place.",
+  "author": {
+    "name": "Vitor Bogo"
+  },
+  "license": "MIT"
+}
