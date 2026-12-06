@@ -1,9 +1,10 @@
 {
   "name": "thermos",
-  "version": "1.0.0",
-  "description": "Launch both thermo-nuclear review subagents in parallel, then synthesize their findings. Use for thermos, double thermo review, or combined bug/security and code-quality branch audits.",
+  "version": "2.0.0",
+  "description": "Strict branch reviews: thermo-nuclear-review (bugs, security, breaking changes), thermo-nuclear-code-quality-review (maintainability), and thermos, which runs both as parallel subagents and merges their findings.",
   "author": {
     "name": "Vitor Bogo"
   },
-  "license": "MIT"
+  "license": "MIT",
+  "skills": ["./skills/thermos", "./skills/thermo-nuclear-review", "./skills/thermo-nuclear-code-quality-review"]
 }

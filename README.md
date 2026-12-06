@@ -1,70 +1,36 @@
 # skills
 
-Vitor Bogo's personal Claude Code skills, packaged as an installable plugin
-marketplace. Each skill is its own plugin, so you can install exactly the
-ones you want.
+Vitor Bogo's Claude Code skills, published as a plugin marketplace. Each skill is
+its own plugin, so you install only the ones you want.
 
-The initial skill set originates from
-[mattpocock/skills](https://github.com/mattpocock/skills) (MIT licensed) and
-is maintained here as an independent copy — edits happen directly in this
-repo and are not synced back upstream.
+## Plugins
+
+| Plugin | What it does |
+|---|---|
+| `auditing-agent-text` | Audits agent-facing text (`CLAUDE.md`, `AGENTS.md`, skills, rules), turns enforceable rules into lints or tests, and prunes the rest with an ablation eval. |
+| `check-comments` | Removes comments that carry no facts and shortens padded ones. Scoped to the current PR or branch diff. |
+| `make-pr-easy-to-review` | Tidies a PR for review: commit history, description, and reviewer notes, without changing behavior. |
+| `thermos` | Strict reviews of a branch's diff, run as slash commands: `/thermos:thermo-nuclear-review` (bugs, security, breaking changes), `/thermos:thermo-nuclear-code-quality-review` (maintainability), and `/thermos:thermos`, which runs both as parallel subagents and merges their findings. |
+| `vault-memory` | Uses a folder of linked markdown notes (an Obsidian vault works) as long-term agent memory. Ships a `vault` skill, a `/vault-memory:setup-vault <path>` command, and hooks that keep a generated `INDEX.md` up to date. |
 
 ## Install
 
-Add the marketplace once per machine:
-
 ```
 /plugin marketplace add Vitorbogo/skills
-```
-
-Then install whichever skills you want, one at a time:
-
-```
 /plugin install check-comments@vitorbogo-skills
-/plugin install vault-memory@vitorbogo-skills
 ```
 
-Run `/reload-skills` after installing to pick them up in the current
-session.
+Repeat `/plugin install` for each plugin you want, then run `/reload-plugins`.
+To pull later changes: `/plugin marketplace update vitorbogo-skills`.
 
-## vault-memory
+## Layout
 
-Uses a folder of linked markdown notes (an Obsidian vault works) as the agent's
-long-term memory. One plugin, two skills and a hook:
+Each plugin lives in `skills/<name>/` with a `.claude-plugin/plugin.json` and is
+listed in `.claude-plugin/marketplace.json`. A single-skill plugin keeps its
+`SKILL.md` at the root. A plugin with several skills puts them in
+`skills/<skill>/` and lists them in its `plugin.json`. Subagents go in
+`agents/`. `python3 scripts/validate_marketplace.py` checks that it all agrees.
 
-- `vault` — how the agent reads and writes the vault. Fires on its own.
-- `/vault-memory:setup-vault <path>` — creates a vault, or adopts an existing one by
-  giving every note a one-line `description`, then sets `VAULT_PATH`.
-- A SessionStart hook rebuilds `INDEX.md` (one line per note) and loads it into the
-  session. A PostToolUse hook rebuilds it after every write to a note, and lints the note:
-  frontmatter, `type`, a one-line `description`, and a link from another note.
+## License
 
-## Update a skill
-
-Edit the skill's files in this repo, commit, push, then on any machine that
-has it installed:
-
-```
-/plugin marketplace update vitorbogo-skills
-```
-
-## Add a new skill
-
-1. Create `skills/<name>/` with a `SKILL.md` (and any supporting files).
-2. Add `skills/<name>/.claude-plugin/plugin.json`:
-   ```json
-   {
-     "name": "<name>",
-     "version": "1.0.0",
-     "description": "<same description as the SKILL.md frontmatter>",
-     "author": { "name": "Vitor Bogo" },
-     "license": "MIT"
-   }
-   ```
-3. Add one entry to `.claude-plugin/marketplace.json`'s `plugins` array:
-   ```json
-   { "name": "<name>", "source": "./skills/<name>", "description": "<same description>" }
-   ```
-   For a plugin with several skills, put each in `skills/<name>/skills/<skill>/` and list them in its plugin.json: `"skills": ["./skills/a", "./skills/b"]`.
-4. Run `python3 scripts/validate_marketplace.py` to confirm it's wired up correctly.
-5. Commit and push.
+MIT. See [LICENSE](LICENSE).

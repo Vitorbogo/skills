@@ -1,7 +1,7 @@
 {
   "name": "vault-memory",
   "version": "1.1.0",
-  "description": "A markdown knowledge vault as agent memory: rules for reading and writing it, a generated INDEX.md, a SessionStart hook that loads it, and a setup command.",
+  "description": "A markdown knowledge vault as agent memory: rules for reading and writing it, a setup command, and hooks that keep a generated INDEX.md current, load it at session start, and lint each note on write.",
   "author": { "name": "Vitor Bogo" },
   "license": "MIT",
   "skills": ["./skills/vault", "./skills/setup-vault"]

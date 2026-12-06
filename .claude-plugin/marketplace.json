@@ -20,24 +20,14 @@
       "description": "Prepare PRs for review by cleaning noisy history, improving PR descriptions, and adding reviewer guidance without changing code behavior. Use for \"make this easy to review\", \"tidy this PR\", \"clean up commits\", or \"annotate the diff\"."
     },
     {
-      "name": "thermo-nuclear-code-quality-review",
-      "source": "./skills/thermo-nuclear-code-quality-review",
-      "description": "Run an extremely strict maintainability review for abstraction quality, giant files, and spaghetti-condition growth. Use for a thermo-nuclear code quality review, thermonuclear review, deep code quality audit, or especially harsh maintainability review."
-    },
-    {
-      "name": "thermo-nuclear-review",
-      "source": "./skills/thermo-nuclear-review",
-      "description": "Comprehensive security and correctness audit of a branch's changes. Use for thermo nuclear, thermonuclear, or deep review requests, or branch/PR diff audits focused on bugs, breaking changes, security issues, devex regressions, and feature-gate leaks."
-    },
-    {
       "name": "thermos",
       "source": "./skills/thermos",
-      "description": "Launch both thermo-nuclear review subagents in parallel, then synthesize their findings. Use for thermos, double thermo review, or combined bug/security and code-quality branch audits."
+      "description": "Strict branch reviews: thermo-nuclear-review (bugs, security, breaking changes), thermo-nuclear-code-quality-review (maintainability), and thermos, which runs both as parallel subagents and merges their findings."
     },
     {
       "name": "vault-memory",
       "source": "./skills/vault-memory",
-      "description": "A markdown knowledge vault as agent memory: rules for reading and writing it, a generated INDEX.md, a SessionStart hook that loads it, and a setup command."
+      "description": "A markdown knowledge vault as agent memory: rules for reading and writing it, a setup command, and hooks that keep a generated INDEX.md current, load it at session start, and lint each note on write."
     }
   ]
 }
